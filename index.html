@@ -1,0 +1,737 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<title>Happy Birthday 🖤</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    width: 100%;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(
+        ellipse at top,
+        #450012,
+        #170006,
+        #000000
+    );
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Stars */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    background: #ffb3c1;
+    border-radius: 50%;
+    animation: sparkle 2s infinite alternate;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.1;
+    }
+
+    to {
+        opacity: 1;
+        box-shadow: 0 0 10px #ff1744;
+    }
+}
+
+/* Responsive layout */
+
+main {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 0 16px;
+}
+
+section {
+    width: 100%;
+    padding: 40px 0;
+}
+
+.subtitle {
+    font-size: clamp(10px, 2.5vw, 13px);
+    letter-spacing: 3px;
+    color: #d8a3ae;
+    line-height: 1.6;
+}
+
+h1 {
+    font-size: clamp(32px, 9vw, 80px);
+    font-style: italic;
+    color: #ff5c78;
+    text-shadow: 0 0 30px #a90028;
+    margin: 24px 0;
+    animation: appear 1.5s ease;
+}
+
+/* Responsive photo */
+
+.photo {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    margin: 0 auto;
+    border: 2px solid #b31237;
+    border-radius: clamp(10px, 4vw, 22px);
+    box-shadow: 0 0 30px #810020;
+    animation: appear 2s ease;
+}
+
+/* Birthday message */
+
+.message {
+    width: 100%;
+    max-width: 650px;
+    margin: 28px auto;
+    padding: 0 5px;
+    font-size: clamp(17px, 4.5vw, 25px);
+    line-height: 1.8;
+    color: #edccd3;
+    overflow-wrap: break-word;
+}
+
+.love {
+    display: block;
+    margin-top: 20px;
+    font-size: clamp(16px, 4vw, 21px);
+    font-style: italic;
+    color: #ff9eb5;
+}
+
+/* Buttons */
+
+.action {
+    display: inline-block;
+    max-width: 100%;
+    min-height: 48px;
+    padding: 15px 22px;
+    border: 1px solid #ef5474;
+    border-radius: 30px;
+    background: linear-gradient(
+        135deg,
+        #a00026,
+        #490011
+    );
+    color: white;
+    font-family: inherit;
+    font-size: clamp(14px, 3.8vw, 17px);
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: 0 0 25px #650019;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.action:active {
+    transform: scale(0.96);
+}
+
+.action:disabled {
+    opacity: 0.5;
+}
+
+/* Surprise */
+
+#surprise {
+    display: none;
+    animation: appear 1.3s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.magic {
+    font-size: clamp(30px, 8vw, 55px);
+    color: #ff8fa3;
+    font-style: italic;
+    margin: 20px 0;
+    text-shadow: 0 0 25px #a00035;
+}
+
+.description {
+    font-size: clamp(14px, 4vw, 18px);
+    line-height: 1.8;
+    color: #edccd3;
+    padding: 0 8px;
+}
+
+/* Fully responsive cake */
+
+.cake {
+    position: relative;
+    width: 90%;
+    max-width: 340px;
+    aspect-ratio: 1 / 1.15;
+    margin: 35px auto 20px;
+    filter: drop-shadow(0 0 20px #a00035);
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px;
+    background: linear-gradient(
+        90deg,
+        #31000b,
+        #9b1739,
+        #42000f
+    );
+    border-top: 9px solid #ef9eaf;
+    box-shadow: inset 0 -10px 20px #240009;
+}
+
+.bottom {
+    width: 94%;
+    height: 25%;
+    bottom: 6%;
+}
+
+.middle {
+    width: 74%;
+    height: 22%;
+    bottom: 31%;
+}
+
+.top {
+    width: 54%;
+    height: 19%;
+    bottom: 53%;
+}
+
+.layer::after {
+    content: "✦ ♡ ✦ ♡ ✦";
+    position: absolute;
+    width: 100%;
+    top: 20%;
+    left: 0;
+    color: #f3c8b1;
+    font-size: clamp(12px, 4vw, 20px);
+}
+
+.plate {
+    position: absolute;
+    width: 100%;
+    height: 7%;
+    bottom: 1%;
+    left: 0;
+    border-radius: 50%;
+    background: linear-gradient(
+        #e8bdc6,
+        #7d3a4c
+    );
+}
+
+/* Responsive candles */
+
+.candles {
+    position: absolute;
+    bottom: 72%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 54%;
+    height: 25%;
+    display: flex;
+    justify-content: space-around;
+}
+
+.candle {
+    position: relative;
+    width: 20%;
+    height: 100%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.candle::after {
+    content: "";
+    position: absolute;
+    width: 38%;
+    height: 55%;
+    bottom: 0;
+    left: 31%;
+    border-radius: 4px;
+    background: repeating-linear-gradient(
+        45deg,
+        #ffffff 0px,
+        #ffffff 5px,
+        #a90030 5px,
+        #a90030 10px
+    );
+}
+
+/* Candle flames */
+
+.flame {
+    position: absolute;
+    width: 46%;
+    height: 32%;
+    bottom: 58%;
+    left: 27%;
+    border-radius: 50% 50% 45% 45%;
+    background: linear-gradient(
+        #fff9ad,
+        #ffbd44,
+        #ff5500
+    );
+    box-shadow:
+        0 0 15px orange,
+        0 0 30px #ff7300;
+    animation: flicker 0.4s infinite alternate;
+    transform-origin: bottom;
+    transition: opacity 0.4s;
+}
+
+@keyframes flicker {
+    from {
+        transform: rotate(-7deg) scale(0.9);
+    }
+
+    to {
+        transform: rotate(7deg) scale(1.1);
+    }
+}
+
+.flame.out {
+    opacity: 0;
+    animation: none;
+}
+
+#instruction {
+    margin: 20px 0;
+    font-size: clamp(14px, 3.8vw, 18px);
+    line-height: 1.7;
+    color: #edccd3;
+}
+
+/* Final message */
+
+#wish {
+    width: 100%;
+    margin: 25px auto;
+    font-size: clamp(19px, 5vw, 30px);
+    line-height: 1.7;
+    color: #ffb3c1;
+    text-shadow: 0 0 15px #ff1744;
+}
+
+/* Confetti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    pointer-events: none;
+    animation: fall 4s linear forwards;
+    z-index: 100;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    position: relative;
+    padding: 25px 15px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+    font-size: 13px;
+    font-style: italic;
+    color: #96616e;
+}
+
+/* Small phones */
+
+@media screen and (max-width: 480px) {
+
+    main {
+        padding: 0 12px;
+    }
+
+    section {
+        padding: 30px 0;
+    }
+
+    h1 {
+        margin: 20px 0 25px;
+    }
+
+    .photo {
+        width: 100%;
+        height: auto;
+    }
+
+    .action {
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .cake {
+        width: 88%;
+    }
+
+    .subtitle {
+        letter-spacing: 2px;
+    }
+
+}
+
+/* Tablets and computers */
+
+@media screen and (min-width: 768px) {
+
+    main {
+        padding: 0 30px;
+    }
+
+    section {
+        padding: 55px 0;
+    }
+
+    .photo {
+        margin-top: 35px;
+    }
+
+    .message {
+        margin: 40px auto;
+    }
+
+    .action:hover {
+        box-shadow: 0 0 40px #d90038;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main>
+
+<section>
+
+    <p class="subtitle">
+        TODAY IS ALL ABOUT YOU
+    </p>
+
+    <h1>Happy Birthday!</h1>
+
+    <img
+        class="photo"
+        src="chito.jpg"
+        alt="Birthday memories"
+    >
+
+    <div class="message">
+
+        <strong>
+            Stay iconic. Stay magical. Happy Birthday!
+        </strong>
+
+        <span class="love">
+            Love u, kiss u, hug u. 🖤
+        </span>
+
+    </div>
+
+    <button
+        class="action"
+        onclick="openSurprise()">
+
+        ✦ A little surprise for you ✦
+
+    </button>
+
+</section>
+
+<section id="surprise">
+
+    <p class="subtitle">
+        A LITTLE BIRTHDAY MAGIC
+    </p>
+
+    <h2 class="magic">
+        Make a Wish ✨
+    </h2>
+
+    <p class="description">
+        Close your eyes and make a secret wish...
+    </p>
+
+    <div class="cake">
+
+        <div class="plate"></div>
+        <div class="layer bottom"></div>
+        <div class="layer middle"></div>
+        <div class="layer top"></div>
+
+        <div class="candles">
+
+            <button class="candle"
+                aria-label="Blow out candle 1"
+                onclick="blowOne(this)">
+                <span class="flame"></span>
+            </button>
+
+            <button class="candle"
+                aria-label="Blow out candle 2"
+                onclick="blowOne(this)">
+                <span class="flame"></span>
+            </button>
+
+            <button class="candle"
+                aria-label="Blow out candle 3"
+                onclick="blowOne(this)">
+                <span class="flame"></span>
+            </button>
+
+            <button class="candle"
+                aria-label="Blow out candle 4"
+                onclick="blowOne(this)">
+                <span class="flame"></span>
+            </button>
+
+            <button class="candle"
+                aria-label="Blow out candle 5"
+                onclick="blowOne(this)">
+                <span class="flame"></span>
+            </button>
+
+        </div>
+
+    </div>
+
+    <p id="instruction">
+        Tap the candles or blow them all out at once.
+    </p>
+
+    <button
+        class="action"
+        id="blowButton"
+        onclick="blowAll()">
+
+        🕯 Blow out the candles
+
+    </button>
+
+    <div id="wish" aria-live="polite"></div>
+
+</section>
+
+</main>
+
+<footer>
+    Made with love, just for you ♡
+</footer>
+
+<script>
+
+/* Stars */
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+
+    const size = Math.random() * 3 + 1;
+
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+/* Open surprise */
+
+function openSurprise() {
+
+    const surprise =
+        document.getElementById("surprise");
+
+    surprise.style.display = "block";
+
+    requestAnimationFrame(function () {
+
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+}
+
+/* Candles */
+
+let celebrated = false;
+
+function blowOne(candle) {
+
+    candle.querySelector(".flame")
+        .classList.add("out");
+
+    checkCandles();
+
+}
+
+function blowAll() {
+
+    document.querySelectorAll(".flame")
+        .forEach(function (flame) {
+
+            flame.classList.add("out");
+
+        });
+
+    checkCandles();
+
+}
+
+/* Final wish */
+
+function checkCandles() {
+
+    const remaining = document.querySelectorAll(
+        ".flame:not(.out)"
+    ).length;
+
+    if (remaining === 0 && !celebrated) {
+
+        celebrated = true;
+
+        document.getElementById("wish").innerHTML =
+            "✨ May all your wishes come true! ✨" +
+            "<br>Love you endlessly. 🖤";
+
+        document.getElementById(
+            "instruction"
+        ).textContent =
+            "Your wish is on its way to the universe!";
+
+        document.getElementById(
+            "blowButton"
+        ).disabled = true;
+
+        confetti();
+
+    }
+
+}
+
+/* Confetti */
+
+function confetti() {
+
+    const colors = [
+        "#ff1744",
+        "#a00026",
+        "#ff9eb5",
+        "#ffffff",
+        "#e3bc75"
+    ];
+
+    const amount =
+        window.innerWidth < 600 ? 80 : 150;
+
+    for (let i = 0; i < amount; i++) {
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+        piece.style.width =
+            Math.random() * 7 + 4 + "px";
+
+        piece.style.height =
+            Math.random() * 9 + 4 + "px";
+
+        piece.style.background =
+            colors[Math.floor(
+                Math.random() * colors.length
+            )];
+
+        piece.style.animationDelay =
+            Math.random() * 2 + "s";
+
+        piece.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(function () {
+            piece.remove();
+        }, 6500);
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
